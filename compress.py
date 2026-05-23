@@ -28,13 +28,13 @@ def compress_pdf(input_path: str, output_path: str, remove_dupes: bool = True) -
     return original_size, compressed_size
 
 
-def format_size(bytes: int) -> str:
+def format_size(size: int) -> str:
     """Format a byte count as a human-readable string."""
     for unit in ("B", "KB", "MB", "GB"):
-        if bytes < 1024:
-            return f"{bytes:.1f} {unit}"
-        bytes /= 1024
-    return f"{bytes:.1f} TB"
+        if size < 1024:
+            return f"{size:.1f} {unit}"
+        size /= 1024
+    return f"{size:.1f} TB"
 
 
 def main():
